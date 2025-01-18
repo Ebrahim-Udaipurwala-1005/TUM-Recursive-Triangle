@@ -1,6 +1,7 @@
 package de.tum.cit.fop;
 
 import javafx.application.Application;
+import javafx.scene.effect.Light;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -25,6 +26,32 @@ public class TUMTriangle extends Application {
      */
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
         // TODO: Task 1: create the TUM triangle. Please follow the instructions provided!
+        if (depth == 0) {
+            return;
+        }
+
+        double height = (Math.sqrt(3) / 2) * sideSize;
+
+        Point p1 = new Point(x, y);
+        Point p2 = new Point(x + sideSize, y);
+        Point p3 = new Point(x + sideSize / 2, y + height);
+
+        triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
+
+        if (depth > 1) {
+            double halfSide = sideSize / 2;
+            double halfHeight = height / 2;
+
+            Point wp1 = new Point(x + sideSize / 4, y + halfHeight);
+            Point wp2 = new Point (x + 3 * sideSize / 4, y + halfHeight);
+            Point wp3 = new Point (x + halfSide, y + height);
+            triangles.add(new Triangle(wp1, wp2, wp3, PAINT_WHITE));
+
+            createTUMTriangle(x, y, halfSide, depth - 1);
+            createTUMTriangle(x + halfSide, y, halfSide, depth - 1);
+            createTUMTriangle(x + sideSize / 4, y + halfHeight, halfSide, depth - 1 );
+        }
+
     }
 
 
