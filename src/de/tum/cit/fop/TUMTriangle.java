@@ -23,29 +23,34 @@ public class TUMTriangle extends Application {
      * @param depth    The recursion depth
      */
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
-        double height = sideSize * Math.sqrt(3) / 2;
-        double halfSide = sideSize / 2;
+        // Create the initial blue triangle if the list is empty
+        if (triangles.isEmpty()) {
+            Point p1 = new Point(x, y);
+            Point p2 = new Point(x, y + sideSize);
+            Point p3 = new Point(x + (Math.sqrt(3) / 2) * sideSize, y + (sideSize / 2));
+            triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
+        }
 
+        // End the recursion when depth reaches zero
         if (depth == 0) {
             return;
         }
 
-        if (triangles.isEmpty()) {
-            Point p1 = new Point(x, y);
-            Point p2 = new Point(x, y + sideSize);
-            Point p3 = new Point(x + height, y + halfSide);
-            triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
-        }
+        // Halve the side size for the smaller triangles
+        double halfSide = sideSize / 2;
 
-        Point wp1 = new Point(x, y + sideSize);
-        Point wp2 = new Point(x + height, y + halfSide);
-        Point wp3 = new Point(x + height, y + halfSide * 3);
-        triangles.add(new Triangle(wp1, wp2, wp3, PAINT_WHITE));
+        // Calculate the vertices of the white triangle
+        Point p1 = new Point(x, y + halfSide);
+        Point p2 = new Point(x + (Math.sqrt(3) / 2) * halfSide, y + (halfSide / 2));
+        Point p3 = new Point(x + (Math.sqrt(3) / 2) * halfSide, y + (halfSide * 3 / 2));
+        triangles.add(new Triangle(p1, p2, p3, PAINT_WHITE));
 
-        createTUMTriangle(y, x, sideSize, depth - 1);
-        createTUMTriangle(y + sideSize, x, sideSize, depth - 1);
-        createTUMTriangle(y + halfSide, x + height, sideSize, depth - 1);
+        // Recursive calls for the smaller triangles
+        createTUMTriangle(y, x, sideSize, depth - 1); // Top triangle
+        createTUMTriangle(y + sideSize, x, sideSize, depth - 1); // Bottom-left triangle
+        createTUMTriangle(y + (sideSize / 2), x + (Math.sqrt(3) / 2) * sideSize, sideSize, depth - 1); // Bottom-right triangle
     }
+
 
     @Override
     public void start(Stage stage) {
@@ -57,7 +62,7 @@ public class TUMTriangle extends Application {
         stage.setResizable(false);
         stage.show();
 
-        createTUMTriangle(0, 0, 400, 5);
+        createTUMTriangle(0, 0, 400, 1);
 
         for (Triangle triangle : triangles) {
             simplePad.drawTriangle(triangle);
