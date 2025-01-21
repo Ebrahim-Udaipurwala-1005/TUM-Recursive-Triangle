@@ -25,10 +25,10 @@ public class TUMTriangle extends Application {
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
         //Add the blue triangle
         if (triangles.isEmpty()) {
-                Point bp1 = new Point(x, y);
-                Point bp2 = new Point(x, y + sideSize);
-                Point bp3 = new Point(x + (Math.sqrt(3) / 2) * sideSize, y + (sideSize / 2));
-                triangles.add(new Triangle(bp1, bp2, bp3, PAINT_BLUE));
+            Point bp1 = new Point(x, y);
+            Point bp2 = new Point(x, y + sideSize);
+            Point bp3 = new Point(x + (Math.sqrt(3) / 2) * sideSize, y + (sideSize / 2));
+            triangles.add(new Triangle(bp1, bp2, bp3, PAINT_BLUE));
         }
 
         //Stop recursion at depth 0
